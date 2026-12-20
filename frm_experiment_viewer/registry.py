@@ -15,9 +15,9 @@ UNLV_THESIS_REPO = "https://github.com/Atlas3DSS/unlv-masters-thesis"
 THESIS_TRACKS: List[Dict[str, str]] = [
     {"id": "T01", "name": "01 Anthropology: Geertzian Topological Studies (FERM) -> 01A Linguistics (Gutenberg) | 01B The Arts (Plato) | 01C Embodied Kinesthetics", "method": "FERM", "subtype": "Geertzian Wrapper -> 01A Linguistics/Clicks | 01B Arts/Plato | 01C Sign/Dance/Ballet/Gymnastics/Micro-Movements"},
     {"id": "T02", "name": "02 Machine Learning & Systems", "method": "FRM", "subtype": "Deterministic Kernels, Sockets, State Beaming & Speculative Verification"},
-    {"id": "T03", "name": "03 International Relations", "method": "FERM", "subtype": "Brine-Map Equilibria & Treaty-Summary Limits"},
-    {"id": "T04", "name": "04 Political Science & Policy", "method": "FERM", "subtype": "Statutory Reconciliation & Civic Verification"},
-    {"id": "T05", "name": "05 Business & Microeconomics", "method": "FERM", "subtype": "Local-Context Capital, Dual-Tunnel Risk & Microfinance"},
+    {"id": "T03", "name": "03 International Relations", "method": "FERM", "subtype": "Brine-Map Equilibria, IR Kaleidoscope & Transnational-Bloc Canary (IMF/ASEAN/Arab League/OPEC/SCO/GCC)"},
+    {"id": "T04", "name": "04 Political Science & Policy", "method": "FERM", "subtype": "Statutory Reconciliation, Civic Kaleidoscope & Zero-LLM Constituent Verification"},
+    {"id": "T05", "name": "05 Business & Microeconomics", "method": "FERM", "subtype": "Local-Context Capital, 4-8 Bit Variance Pump, Microfinance & NDA-Locked Commercial IP Boundary"},
     {"id": "T06", "name": "06 Falsification & Prior Updates", "method": "FRM", "subtype": "Hostile Kills, Confound Pruning & Negative Controls"},
     {"id": "T07", "name": "07 Mathematics (Minor Sub-Thesis)", "method": "FRM", "subtype": "Quotient-Manifold Conservation, Holonomy & Polytope Duality"},
 ]
