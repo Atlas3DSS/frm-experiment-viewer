@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frm-experiment-viewer"
+version = "0.1.0"
+description = "Zero-dependency localhost thesis-structure viewer and inverse-nogood polytope synthesizer mapping Experiments 1-10 by subject and FERM/FRM subtype to UNLV thesis tracks and Atlas3DSS/frm-tools."
+readme = "README.md"
+license = {text = "Apache-2.0 WITH Axiom-0 NO CLAUDE / NO ANTHROPIC exclusion"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+frm-experiment-viewer = "frm_experiment_viewer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["frm_experiment_viewer*"]
