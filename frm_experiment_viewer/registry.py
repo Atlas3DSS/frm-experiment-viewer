@@ -37,6 +37,11 @@ SPINOUT_REPOS: List[Dict[str, str]] = [
     {"repo": "Atlas3DSS/enclosure-bullshit-tunnel", "role": "DPI / flat-map collapse falsifier + Lean 4", "track": "T05", "subtype": "FERM-Enclosure-Audit", "status": "LIVE"},
     {"repo": "Atlas3DSS/platos-toolkit", "role": "Atomic geometry, acoustics, routing & folklore workbench", "track": "T01", "subtype": "FERM-Atomic-Workbench", "status": "LIVE"},
     {"repo": "Atlas3DSS/ferm-falsified-bundles", "role": "Intermediate falsified and partial research bundles", "track": "T06", "subtype": "FERM-Falsified-Archive", "status": "LIVE"},
+    {"repo": "Atlas3DSS/human-text-strata", "role": "Plain-English 4-era pre-1925 parallel-text dip-stick & Kaleidoscope hub", "track": "T01", "subtype": "FERM-MultiEra-Kaleidoscope", "status": "LIVE"},
+    {"repo": "Atlas3DSS/era-01-cuneiform-bronze", "role": "Era 01 (~3000-1000 BCE) Cuneiform/Bronze lacuna horizon", "track": "T01", "subtype": "FERM-Era01-Bronze", "status": "LIVE"},
+    {"repo": "Atlas3DSS/era-02-axial-classical", "role": "Era 02 (~1000 BCE-1 CE) Axial 6-witness Odyssey & Kaleidoscope prior", "track": "T01", "subtype": "FERM-Era02-Axial", "status": "LIVE"},
+    {"repo": "Atlas3DSS/era-03-manuscript-codex", "role": "Era 03 (~1-1450 CE) Manuscript stemmata (Bible <=KJV, Quran, Sutras)", "track": "T01", "subtype": "FERM-Era03-Codex", "status": "LIVE"},
+    {"repo": "Atlas3DSS/era-04-gutenberg-print-horizon", "role": "Era 04 (1450-1925 CE) Two-sided Gutenberg cone & INT4/INT3 dip-stick", "track": "T07", "subtype": "FRM-Era04-GutenbergCone", "status": "LIVE"},
 ]
 
 EXPERIMENTS: List[Dict[str, Any]] = [
@@ -240,18 +245,21 @@ EXPERIMENTS: List[Dict[str, Any]] = [
             "10_verified": [
                 "6/6 models across 3 labs (Alibaba, Meta, Google) on 51,962 x 13 languages: peak global gain at exact d=4, 1-bit leaf shift n_0=12.5->25.0 (att-d13c0520).",
                 "30/30 single-word horizons <=4 (med=3.0) & 36/36 Anti-Vulcan diagonal wins across 3 families (att-4dafad4d, att-7faaebf2).",
-                "Simplex routing w_k=1/K beat base 12/12 through K=12 at r=1,2 and stayed net-negative through r=4 (-0.0176); even at r=16 it still beat K=1 (+0.4696 vs +1.0977) and raw sum (+13.1338, att-12640f87)."
+                "Simplex routing w_k=1/K beat base 12/12 through K=12 at r=1,2 and stayed net-negative through r=4 (-0.0176); even at r=16 it still beat K=1 (+0.4696 vs +1.0977) and raw sum (+13.1338, att-12640f87).",
+                "Four-Era Human Text Strata & Kaleidoscope Prior (att-3aecfa91, 7/11 PASS, 4 models): 6-witness Odyssey Kaleidoscope beat single witness 4/4 (+6.4 to +11.9 pp); matched-N=36 multi-era calibration beat every single era (26.94% vs 16.67% = 1.62x); Douay 1582 closer to Vulgate than KJV 1611 on 4/4; two-sided Gutenberg cone monotonic 4/4.",
+                "FERM Zero-LLM Voice Exit Interview Protocol (4 non-leading preset questions via wearable smart glasses Mouth+Ears + classical NLP) specified in UNLV Track 01."
             ],
             "01_falsified": [
                 "Constant sample-independent d <= 4 ceiling (att-9086272b).",
                 "Unnormalized multi-Flea stacking (K_cliff=2..3, +12.63 to +18.41 nats).",
-                "High-rank r>=8 unregularized adapters even under simplex averaging (att-12640f87: r=8 +0.1727, r=16 +0.4696)."
+                "High-rank r>=8 unregularized adapters even under simplex averaging (att-12640f87: r=8 +0.1727, r=16 +0.4696).",
+                "Zero-shot cross-era k=64 transfer dropped to 23.1%-27.6% and 0.8B->monolith era routing flatlined at 51.45% (att-3aecfa91, confirming per-era local charts)."
             ],
             "00_unknown": ["7/8 Brine Maps blind vaults (0 bits exposed).", "A3 closed-form n_0(d_int, D, alpha)."],
             "11_tensions": ["H5 escrow negative control (99.91% preserved under 5-yr escrow) bounds overbroad enclosure claims."]
         },
-        "receipts": ["att-d13c0520", "att-7faaebf2", "att-4dafad4d", "att-9086272b", "att-998711ef", "att-f0900c06", "att-12640f87"],
-        "repos": [FRM_MAIN_REPO, "https://github.com/Atlas3DSS/gutenbergs-slide-deck", "https://github.com/Atlas3DSS/enclosure-bullshit-tunnel", "https://github.com/Atlas3DSS/monkey-digest"]
+        "receipts": ["att-d13c0520", "att-7faaebf2", "att-4dafad4d", "att-9086272b", "att-998711ef", "att-f0900c06", "att-12640f87", "att-3aecfa91"],
+        "repos": [FRM_MAIN_REPO, "https://github.com/Atlas3DSS/human-text-strata", "https://github.com/Atlas3DSS/gutenbergs-slide-deck", "https://github.com/Atlas3DSS/enclosure-bullshit-tunnel", "https://github.com/Atlas3DSS/monkey-digest"]
     },
     {
         "id": "EXP8",
