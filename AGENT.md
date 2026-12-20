@@ -24,7 +24,7 @@ Entry point: `python3 -B -m frm_experiment_viewer.cli <subcommand>` (or installe
 
 - Bind address is hard-coded to `127.0.0.1` (`server.py`); never binds `0.0.0.0`.
 - Zero reads from blind vaults or local private directories; zero hardcoded filesystem paths.
-- Verification suite:
+- Verification suite (`14` hashed files / `15` tracked total, `4` unit tests, `19` spin-out repositories, license `LicenseRef-Apache-2.0-WITH-MITNC-1.0` in [LICENSE](LICENSE)):
 
 ```bash
 sha256sum --strict -c SHA256SUMS.txt
