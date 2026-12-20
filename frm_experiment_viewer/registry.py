@@ -234,7 +234,7 @@ EXPERIMENTS: List[Dict[str, Any]] = [
         "what_i_dont_know_yet": [
             "[00] 7/8 Brine Maps IR/PoliSci blind vaults (PREREG 02..08) remain strictly sealed (0 bits opened).",
             "[00] A3 analytical derivation of the 1-bit leaf-floor shift (n_0=12.5 for 0.75B-4.2B -> 25.0 for 7.6B-8.2B).",
-            "[00] Orthogonal Parallel-Text Manifold pH Dip-Stick (Odyssey, Bible, Bhagavad Gita, I Ching 64-hexagram, and oldest written texts e.g. Gilgamesh/Tao Te Ching/Rigveda): strictly maximally orthogonal pre-1925/source translations (verse vs hyper-literal vs plain vs restricted-vocab vs orthogonal language families; zero redundant near-clone NIV paraphrases) holding semantic content 100% constant to measure pure register/era/language curvature and quantization drift."
+            "[00] Orthogonal Parallel-Text Manifold pH Dip-Stick across 7 global ancient canons (Odyssey, Bible <=KJV 1611 + at most 1978 1st-ed NIV locally, Quran, Buddhist multi-branch Pali/Sanskrit/Chinese/Tibetan canons, Bhagavad Gita, I Ching 64-hexagram, and oldest written texts e.g. Gilgamesh/Tao Te Ching/Rigveda): strictly ancient source + pre-1925 philological/literary orthogonal translations (ZERO 1970s New-Age/Alan-Watts-era paraphrases, ZERO 1980s+ churn/backlash, ZERO televangelists, ZERO modern swamis, ZERO nationalist fusion rewrites, ZERO face-on-cover celebrity editions) holding semantic content 100% constant to measure pure register/era/language curvature and quantization drift."
         ],
         "belnap": {
             "10_verified": [
@@ -346,7 +346,7 @@ EXPERIMENTS: List[Dict[str, Any]] = [
             "[00] Whether local-tangent O(k) + simplex norm conservation unlocks LIVE LOGIT STEERING across families (closing CB4's 0/12 failure).",
             "[00] Whether native C++/CUDA atlas-ingine fused kernels close BOTH Gutenberg V4's +5.0% ms/B gap AND Meredith rollback overhead.",
             "[00] Whether hexagonal (3-cut-pair, 1.155x Weyl tube) or D4/E8 lattice cross-sections beat scalar 3-bit quantization below 3.5 bpw without hitting the 2-bit cliff.",
-            "[00] Orthogonal Parallel-Text Manifold pH Dip-Stick calibration (maximally orthogonal pre-1925/source editions of Odyssey, Bible, Bhagavad Gita, I Ching, and oldest written texts; zero redundant NIV paraphrases) to measure exact local-chart curvature radius (A1), cross-family collar stability (A2/A9), and intra-layer quantization drift (A8) with zero semantic confound.",
+            "[00] Orthogonal Parallel-Text Manifold pH Dip-Stick calibration across 7 global canons (Odyssey, Bible <=KJV/1st-ed NIV, Quran, Buddhist multi-branch canons, Bhagavad Gita, I Ching, oldest written texts; strictly pre-1925 philological orthogonal editions, ZERO 1970s New-Age/1980s+ churn/televangelists/swamis/nationalist fusions/face-on-cover editions) to measure exact local-chart curvature radius (A1), cross-family collar stability (A2/A9), and intra-layer quantization drift (A8) with zero semantic confound.",
             "[00] Owner decisions on open doc-drift PRs (`unlv-masters-thesis#3`, `platos-toolkit#2`, `frm-tools#2`, `enclosure-bullshit-tunnel#1`, `monkey-fleas#3`) and held blind vaults (`Exp 1/2`, `Exp 4/5/6`, `Exp 7`, `Exp 8`, `ERGO-1T`, `FRONTIER-7BENCH`)."
         ],
         "belnap": {
