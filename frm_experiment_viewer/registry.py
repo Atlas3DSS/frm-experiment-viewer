@@ -37,7 +37,7 @@ SPINOUT_REPOS: List[Dict[str, str]] = [
     {"repo": "Atlas3DSS/enclosure-bullshit-tunnel", "role": "DPI / flat-map collapse falsifier + Lean 4", "track": "T05", "subtype": "FERM-Enclosure-Audit", "status": "LIVE"},
     {"repo": "Atlas3DSS/platos-toolkit", "role": "Atomic geometry, acoustics, routing & folklore workbench", "track": "T01", "subtype": "FERM-Atomic-Workbench", "status": "LIVE"},
     {"repo": "Atlas3DSS/ferm-falsified-bundles", "role": "Intermediate falsified and partial research bundles", "track": "T06", "subtype": "FERM-Falsified-Archive", "status": "LIVE"},
-    {"repo": "Atlas3DSS/human-text-strata", "role": "Plain-English 4-era pre-1925 parallel-text dip-stick & Kaleidoscope hub", "track": "T01", "subtype": "FERM-MultiEra-Kaleidoscope", "status": "LIVE"},
+    {"repo": "Atlas3DSS/platos-kaleidoscope", "role": "Plain-English 4-era pre-1925 parallel-text dip-stick & Kaleidoscope hub", "track": "T01", "subtype": "FERM-MultiEra-Kaleidoscope", "status": "LIVE"},
     {"repo": "Atlas3DSS/era-01-cuneiform-bronze", "role": "Era 01 (~3000-1000 BCE) Cuneiform/Bronze lacuna horizon", "track": "T01", "subtype": "FERM-Era01-Bronze", "status": "LIVE"},
     {"repo": "Atlas3DSS/era-02-axial-classical", "role": "Era 02 (~1000 BCE-1 CE) Axial 6-witness Odyssey & Kaleidoscope prior", "track": "T01", "subtype": "FERM-Era02-Axial", "status": "LIVE"},
     {"repo": "Atlas3DSS/era-03-manuscript-codex", "role": "Era 03 (~1-1450 CE) Manuscript stemmata (Bible <=KJV, Quran, Sutras)", "track": "T01", "subtype": "FERM-Era03-Codex", "status": "LIVE"},
@@ -259,7 +259,7 @@ EXPERIMENTS: List[Dict[str, Any]] = [
             "11_tensions": ["H5 escrow negative control (99.91% preserved under 5-yr escrow) bounds overbroad enclosure claims."]
         },
         "receipts": ["att-d13c0520", "att-7faaebf2", "att-4dafad4d", "att-9086272b", "att-998711ef", "att-f0900c06", "att-12640f87", "att-3aecfa91"],
-        "repos": [FRM_MAIN_REPO, "https://github.com/Atlas3DSS/human-text-strata", "https://github.com/Atlas3DSS/gutenbergs-slide-deck", "https://github.com/Atlas3DSS/enclosure-bullshit-tunnel", "https://github.com/Atlas3DSS/monkey-digest"]
+        "repos": [FRM_MAIN_REPO, "https://github.com/Atlas3DSS/platos-kaleidoscope", "https://github.com/Atlas3DSS/gutenbergs-slide-deck", "https://github.com/Atlas3DSS/enclosure-bullshit-tunnel", "https://github.com/Atlas3DSS/monkey-digest"]
     },
     {
         "id": "EXP8",
