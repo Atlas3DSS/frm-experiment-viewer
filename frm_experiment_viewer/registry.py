@@ -13,7 +13,7 @@ FRM_MAIN_REPO = "https://github.com/Atlas3DSS/frm-tools"
 UNLV_THESIS_REPO = "https://github.com/Atlas3DSS/unlv-masters-thesis"
 
 THESIS_TRACKS: List[Dict[str, str]] = [
-    {"id": "T01", "name": "01 Anthropology & Linguistics", "method": "FERM", "subtype": "Reflexive Ethnography, Folklore Atomics & Phonology"},
+    {"id": "T01", "name": "01 Anthropology: Geertzian Topological Studies (FERM) -> 01A Linguistics (Gutenberg) | 01B The Arts (Plato) | 01C Embodied Kinesthetics", "method": "FERM", "subtype": "Geertzian Wrapper -> 01A Linguistics/Clicks | 01B Arts/Plato | 01C Sign/Dance/Ballet/Gymnastics/Micro-Movements"},
     {"id": "T02", "name": "02 Machine Learning & Systems", "method": "FRM", "subtype": "Deterministic Kernels, Sockets, State Beaming & Speculative Verification"},
     {"id": "T03", "name": "03 International Relations", "method": "FERM", "subtype": "Brine-Map Equilibria & Treaty-Summary Limits"},
     {"id": "T04", "name": "04 Political Science & Policy", "method": "FERM", "subtype": "Statutory Reconciliation & Civic Verification"},
