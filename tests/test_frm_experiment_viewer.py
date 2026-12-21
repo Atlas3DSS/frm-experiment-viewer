@@ -28,8 +28,8 @@ class TestFrmExperimentViewer(unittest.TestCase):
     """Verify Experiment 1-10 schema, 0-bit blinding, polytope synthesis, and hygiene."""
 
     def test_experiments_and_tracks_coverage(self) -> None:
-        """Confirm all 10 experiments map cleanly to tracks, subjects, and subtypes."""
-        self.assertEqual(len(EXPERIMENTS), 10)
+        """Confirm all 11 experiments map cleanly to tracks, subjects, and subtypes."""
+        self.assertEqual(len(EXPERIMENTS), 11)
         self.assertEqual(len(THESIS_TRACKS), 7)
         track_ids = {t["id"] for t in THESIS_TRACKS}
         seen_ids = []
@@ -42,7 +42,7 @@ class TestFrmExperimentViewer(unittest.TestCase):
             self.assertIn(FRM_MAIN_REPO, exp["repos"])
             for tid in exp["tracks"]:
                 self.assertIn(tid, track_ids)
-        self.assertEqual(seen_ids, [f"EXP{i}" for i in range(1, 11)])
+        self.assertEqual(seen_ids, [f"EXP{i}" for i in range(1, 12)])
 
     def test_inverse_nogood_polytope_prunes_dead_control(self) -> None:
         """Confirm all 12 nogood cuts prune the negative control and keep Exp 10 survivors."""

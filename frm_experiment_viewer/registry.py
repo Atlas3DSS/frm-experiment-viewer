@@ -344,38 +344,72 @@ EXPERIMENTS: List[Dict[str, Any]] = [
         "method": "FRM",
         "ferm_subtype": "FRM-Inverse-Polytope-Host",
         "tracks": ["T01", "T02", "T06", "T07"],
-        "status": "PRE_LAUNCH_SYNTHESIS_READY",
+        "status": "SEALED_5_OF_6_PASS",
         "blind_lock": False,
-        "what": "Assembles the complete 4+1 Quotient-Manifold Host (1: Query-selected local chart atlas + Wald FP32 ends, 2: Disk Verified Ledger, 3: Entropy-gated zero-GPU Meredith Markov diffuser, 4: Simplex-routed r<=2 INT4 Fleas + 2.125-8.25 KB O(M) hub cores, 5: Frozen multi-family host) chosen strictly inside the Minkowski-Weyl complement polytope of all 12 empirical nogoods from Exp 1..9.",
-        "why": "Experiments 1..9 isolated individual walls and additive pairs; Experiment 10 tests full closed-loop composition without repeating a single previously killed architecture.",
-        "how": "Use the Inverse-Nogood Synthesizer to pick top Chebyshev-center geometries, freeze a strict 1:1 PREREG under `Atlas3DSS/frm-tools` host gates, and evaluate end-to-end on native C++/CUDA + PyTorch silicon.",
-        "where_it_fell_out": "NOT YET RUN - pre-launch gateboard. Already pruned 12 dead-end design axes via Exp 1..9 nogoods (including today's kills of 75%-2-bit bulk quant, single-chart OOD curvature, and r>=8 adapter overfit).",
+        "what": "Verified the synthesized 4+1 Quotient-Manifold Host (GEO-EXP10-A/B/C/D vs GEO-DEAD-CONTROL) on live Quincy V100 and Blackwell PRO 6000 silicon across 3 parallel arms: norm-conserved cross-family steering (X10_G1/G4a), >=3-bit-floor 3/4/6 FPGA + Weyl A2/D4 lattice quantization (X10_G2a/G2b), and integrated 4+1 closed loop (X10_G3/G4b).",
+        "why": "Experiments 1..9 isolated individual walls and additive pairs; Experiment 10 tested whether the Inverse-Nogood Polytope survivors actually close CB4's 0/12 failure, fix A8's 2-bit cliff, beat scalar 3-bit with lattice tubes, and dominate GEO-DEAD-CONTROL.",
+        "how": "Froze PREREG_EXP10_4PLUS1_QUOTIENT_HOST_01.json (0444) and ran 3 parallel arms: Arm A (Quincy V100: Qwen3.5-4B -> Llama-3-3B steering + 4+1 loop), Arm B (Quincy V100: 3/4/6 FPGA + Weyl A2 3.000 bpw + Conway-Sloane D4 2.920 bpw on Qwen3.5-4B & Llama-3-3B), Arm C (Blackwell PRO 6000: 5:1 sliding Gemma-4-E4B <-> GatedDeltaNet Qwen3.5-4B steering + GEO-EXP10-C vs dead).",
+        "where_it_fell_out": "5/6 PASS (att-dae0adc1): X10_G1 PASS closed CB4 (0/12 -> 7/12 beat base, 9/12 off-diag, 83x smaller shock at L27, max_norm_drift=3.1e-5); X10_G2a PASS (>=3-bit floor 3/4/6 FPGA + r=2 Flea beat full FP16 at 3.25 bpw: 3.48048 vs 3.49928); X10_G2b PASS (Weyl A2 3.000 bpw cut 3-bit error -40.3% Qwen3.5 / -47.5% Llama-3; D4 2.920 bpw cut -35.3% Llama-3); X10_G4a PASS (net-negative zero-shot steering BOTH directions Gemma-4 <-> Qwen3.5 at k=128 8.25 KB INT4: -0.00066 & -0.00630 vs +0.05483 & +0.52558 CB4); X10_G4b PASS (GEO-EXP10-C 4.152 vs dead 5.523, tau=32 SW-KV 5.897 vs naive 6.121). Honest X10_G3 FLOP: crushed dead control (-0.098 vs +5.035 at K=4, 24/24 Disk VL exact, 6/6 bit-exact decode, 2.079x structured), but unseeded Meredith recycler slowed prose (0.749x) & high-H (0.676x).",
         "what_i_dont_know_yet": [
-            "[00] Whether local-tangent O(k) + simplex norm conservation unlocks LIVE LOGIT STEERING across families (closing CB4's 0/12 failure).",
             "[00] Whether native C++/CUDA atlas-ingine fused kernels close BOTH Gutenberg V4's +5.0% ms/B gap AND Meredith rollback overhead.",
-            "[00] Whether hexagonal (3-cut-pair, 1.155x Weyl tube) or D4/E8 lattice cross-sections beat scalar 3-bit quantization below 3.5 bpw without hitting the 2-bit cliff.",
-            "[00] Orthogonal Parallel-Text Manifold pH Dip-Stick calibration across 7 global canons (Odyssey, Bible <=KJV/1st-ed NIV, Quran, Buddhist multi-branch canons, Bhagavad Gita, I Ching, oldest written texts; strictly pre-1925 philological orthogonal editions, ZERO 1970s New-Age/1980s+ churn/televangelists/swamis/nationalist fusions/face-on-cover editions) to measure exact local-chart curvature radius (A1), cross-family collar stability (A2/A9), and intra-layer quantization drift (A8) with zero semantic confound.",
-            "[00] Owner decisions on open doc-drift PRs (`unlv-masters-thesis#3`, `platos-toolkit#2`, `frm-tools#2`, `enclosure-bullshit-tunnel#1`, `monkey-fleas#3`) and held blind vaults (`Exp 1/2`, `Exp 4/5/6`, `Exp 7`, `Exp 8`, `ERGO-1T`, `FRONTIER-7BENCH`)."
+            "[00] Whether fit-seeded Meredith recycling restores >=1.15x prose speedup inside the live 4+1 closed loop with active simplex r=2 Fleas.",
+            "[00] Owner decisions on remaining open doc-drift PRs (`platos-toolkit#2`, `enclosure-bullshit-tunnel#1`, `monkey-fleas#3`), BARD `frm-tools` `refactor/t1-true-atomics` merge, and held blind vaults (`Exp 1/2`, `Exp 4/5/6`, `Exp 7`, `Exp 8`, `Exp 9`, `ERGO-1T`, `FRONTIER-7BENCH`)."
         ],
         "belnap": {
             "10_verified": [
-                "All 5 bridges + 13 pre-registered live-silicon vaults verified and anchored in Track 07 / quotient-manifold-bridges.",
-                "FRM main repo gates (frm-tools) + 3 Switchboard hub airlock hooks LIVE."
+                "X10_G1 & X10_G4a PASS: Norm-conserved spherical k=64/128 O(k) INT4 steering closed CB4 (0/12 -> 7/12) and achieved net-negative zero-shot steering both ways between 5:1 sliding Gemma-4-E4B and GatedDeltaNet Qwen3.5-4B.",
+                "X10_G2a & X10_G2b PASS: >=3-bit floor 3/4/6 FPGA + r=2 Flea beat FP16 at 3.25 bpw; Weyl A2 3.000 bpw cut scalar 3-bit error -40.3% to -47.5%; D4 beat scalar 3-bit at 2.920 bpw.",
+                "X10_G4b PASS: GEO-EXP10-C dominated GEO-DEAD-CONTROL on Gemma-4-E4B (SW-KV 5.897 vs 6.121; INT4+r2 4.152 vs INT3+raw 5.523).",
+                "BARD blind root audit of Atlas3DSS/frm-tools (refactor/t1-true-atomics@0118b83) factored 48 Layer-0 atomics, 13 Layer-1 functionals, and exposed Russo-Zou ln(2) bits-vs-nats drift (168/168 tests PASS)."
             ],
             "01_falsified": [
-                "12 empirical nogood half-spaces pre-excluded from Exp 10's feasible polytope."
+                "12 empirical nogood half-spaces + unseeded prompt-only Meredith Markov on high-entropy prose (0.749x / 0.676x rollback drag)."
             ],
             "00_unknown": [
-                "Cross-family live logit steering via local-tangent + simplex tube.",
                 "Native C++/CUDA fused multi-head & rollback latency.",
-                "Weyl hexagonal / D4-E8 tube quantization below 3.5 bpw.",
+                "Fit-seeded Meredith throughput inside full 4+1 simplex loop.",
                 "Owner merge/unblind decisions on pending PRs & blind vaults."
             ],
             "11_tensions": [
                 "Compose frozen heterogeneous weights via O(M) 2-8 KB hub edges vs train clean from scratch at the A9 sparse-to-dense crossover knee."
             ]
         },
-        "receipts": ["att-6277432f", "att-6f531e65", "att-45ad48a3", "att-1a160369", "att-12640f87"],
+        "receipts": ["att-dae0adc1", "att-6277432f", "att-6f531e65", "att-45ad48a3", "att-1a160369", "att-12640f87", "att-3aecfa91"],
         "repos": [FRM_MAIN_REPO, UNLV_THESIS_REPO, "https://github.com/Atlas3DSS/quotient-manifold-bridges", "https://github.com/Atlas3DSS/frm-experiment-viewer"]
+    },
+    {
+        "id": "EXP11",
+        "title": "Exp 11: t=0 Quotient-Manifold Tokenizer & Hutter Prize Within 15% of Record",
+        "subject": "Reversible Structural Peel + Side-Channel Quotient Tokenizer + Weyl-A2 3-Bit Neural Compressor (enwik8 / enwik9)",
+        "method": "FRM",
+        "ferm_subtype": "FRM-Compression-Intelligence-Substrate",
+        "tracks": ["T01", "T02", "T06", "T07"],
+        "status": "STAGE0_SEALED_STAGE1_RUNNING",
+        "blind_lock": False,
+        "what": "Rebuilds tokenization from t=0 using the verified Exp 1..10 toolkit (L0 deterministic 0-4 bit reversible structural peel, L1 side-channel case-factored Quotient Tokenizer QT-v1 with zero extra tokens, L2 standalone 39 KB C++ long-range match + bit-level context mixer, L3 Weyl-A2 3.000 bpw quantized 6M neural predictor + causal online adaptation) targeting <= +15% of the official Hutter Prize enwik9 record (fx2-cmix-T 100.42 MB -> <= 115.49 MB / <= 0.9239 bpb total S1+S2) with compounding upstream LLM B/tok and KV-cache gains.",
+        "why": "Compression is intelligence: every 0.1 bpb shaved via a reversible, structurally factored quotient tokenizer compounds upward into longer LLM context, smaller KV caches, higher Meredith speculative acceptance, and smaller S2 model weights.",
+        "how": "Stage 0 runs bit-exact L0 peel + L1 diagnostic + L2 39 KB C++ match/CM round-trip on full 100 MB enwik8. Stage 1 trains equal-FLOP 6M causal Transformer twins (flat-bpe vs quotient-v1) on enwik8, packs weights with Exp 10 Weyl-A2 3.000 bpw (~2.25 MB S2), and evaluates causal online adaptation + exact match mixing.",
+        "where_it_fell_out": "Stage 0 COMPLETE (att-a0505a52, 979.41s): L2 standalone 39,216 B zero-neural C++ codec PASS at 1.74016 bpb total (21,752,002 B S1+S2) on full 100 MB enwik8 with 100% SHA-256 bit-exact round-trip (-0.875 bpb below prior 2.615 bpb axis1234 baseline). Honest Stage 0 catches: 27 XML tags alone peeled -6.145% (exact_sha=True), and emitting <CAP> as an extra token lifted Meredith hits +13.5% but penalized B/tok -11.1% -> replaced in Stage 1 by zero-extra-token 1-bit side-channel case bitmap with exact causal order-3 arithmetic coding.",
+        "what_i_dont_know_yet": [
+            "[00] Exact Stage 1 equal-FLOP held-out bpb gap between flat-bpe and side-channel quotient-v1 (QT-v1) on 6M Transformer twins (currently running on Quincy V100s).",
+            "[00] Exact Weyl-A2 3.000 bpw + causal online adaptation + L2 mixer combined S1+S2 bpb on enwik8 and full 1 GB enwik9 vs the <= 0.9239 bpb (<= 115.49 MB) +15% Hutter target."
+        ],
+        "belnap": {
+            "10_verified": [
+                "Stage 0 E11_S0_G3 PASS (att-a0505a52): 39 KB standalone zero-neural C++ L0+L2 codec compressed full 100 MB enwik8 to 21,752,002 B total (1.74016 bpb, 100% SHA-256 bit-exact).",
+                "L0 27-tag XML peel verified 100% bit-exact over 100,000,000 bytes (-6.145% raw, improved both L2 bpb and speed)."
+            ],
+            "01_falsified": [
+                "Inline <CAP> prefix token design falsified for B/tok (-11.1% vs flat BPE despite +13.5% Meredith hit lift); replaced by 1-bit side-channel case bitmap."
+            ],
+            "00_unknown": [
+                "Stage 1 equal-FLOP 6M twin bpb, Weyl-A2 3-bit neural quantization margin on 6M weights, and full enwik9 S1+S2 total vs 115.49 MB target."
+            ],
+            "11_tensions": [
+                "Larger neural model S2 weight budget vs S1 bitstream savings under Hutter's strict S1+S2 total byte rule."
+            ]
+        },
+        "receipts": ["att-a0505a52", "att-dae0adc1"],
+        "repos": [FRM_MAIN_REPO, UNLV_THESIS_REPO, "https://github.com/Atlas3DSS/gutenbergs-manifold", "https://github.com/Atlas3DSS/monkey-fleas"]
     }
 ]
