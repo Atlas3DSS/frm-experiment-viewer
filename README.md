@@ -31,6 +31,11 @@ python3 -B -m frm_experiment_viewer.cli serve --port 8795
 - [CENTAUR.md](CENTAUR.md): UNLV Track `01`-`07` taxonomy, FERM/FRM subtypes, spin-out repository graph, and data provenance.
 - [AGENT.md](AGENT.md): CLI subcommands, HTTP JSON endpoints, and strict `0`-bit blind-vault invariants.
 - [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md), [LICENSE](LICENSE), [SHA256SUMS.txt](SHA256SUMS.txt).
+- Sibling public tools: [Atlas3DSS/platos-toolkit](https://github.com/Atlas3DSS/platos-toolkit), [Atlas3DSS/maze-nogood-boundary-transfer](https://github.com/Atlas3DSS/maze-nogood-boundary-transfer), and [Atlas3DSS/response-platos-key-ecosystem](https://github.com/Atlas3DSS/response-platos-key-ecosystem).
+
+## Contestable Discourse Anchor (`M97`)
+
+Every entry in this navigator starts at `S=0` (unverified until surviving empirical falsification) under an explicitly contestable working rule, never dogma: walk modern systems, learn from the past, thank present builders, and test apparent compactness against pre-2009 root theorems (`Popper 1934/1959`; `Ville 1939`; `Minkowski 1896` / `Weyl 1935`; `Stallman & Sussman 1977` `NOGOOD`; `Belnap 1977`; `de Kleer 1986`) using anchored finite charts.
 
 ## What We Cannot Say
 

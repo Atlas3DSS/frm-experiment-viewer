@@ -11,3 +11,4 @@ Classical mathematical foundations for the inverse-nogood plausible-geometry syn
 3. Leonid Khachiyan (1979) & Robert L. Smith (1984): Ellipsoid cutting-plane volume reduction and hit-and-run polytope sampling.
 4. Nuel D. Belnap (1977): Four-valued epistemic logic (`[00]`, `[01]`, `[10]`, `[11]`).
 5. Hermann Weyl (1939): Tubular neighborhood geometry and polygonal cross-section radial bounds.
+6. Karl Popper (1934/1959), Jean Ville (1939), Richard M. Stallman & Gerald Jay Sussman (1977, coining `NOGOOD`), and Johan de Kleer (1986, ATMS minimal conflict sets): falsification, anytime-valid martingales, and structured nogood ledgers.
