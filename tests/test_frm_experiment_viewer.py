@@ -54,8 +54,16 @@ class TestFrmExperimentViewer(unittest.TestCase):
         self.assertEqual(len(feasible), 4)
         self.assertEqual(len(killed), 1)
         self.assertEqual(len(killed[0]["violated_cuts"]), 12)
-        # Highest Chebyshev margin first
-        self.assertGreaterEqual(feasible[0]["chebyshev_margin"], feasible[1]["chebyshev_margin"])
+        # Deterministic computed cut-slack ordering (no hardcoded static chebyshev_margin)
+        self.assertNotIn("chebyshev_margin", feasible[0])
+        self.assertEqual(feasible[0]["fixture_kind"], "static_catalog_fixture")
+        self.assertFalse(feasible[0]["certifies_zero_unknowns"])
+        self.assertGreaterEqual(feasible[0]["mean_cut_slack"], feasible[1]["mean_cut_slack"])
+        self.assertLess(killed[0]["min_cut_slack"], 0.0)
+        # Subset sensitivity: changing active cuts changes computed cut_slacks deterministically
+        sub_res = eval_polytope(["NG05"])
+        self.assertEqual(len(sub_res[0]["cut_slacks"]), 1)
+        self.assertIn("NG05", sub_res[0]["cut_slacks"])
 
     def test_bootstrap_and_cli(self) -> None:
         """Verify bootstrap payload, spin-out registry, and offline CLI commands."""

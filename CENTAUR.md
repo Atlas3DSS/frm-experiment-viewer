@@ -19,7 +19,7 @@ This document is the mid-layer reviewer map for [README.md](README.md). Every ex
 1. Open `http://127.0.0.1:8795/` (or run `python3 -B -m frm_experiment_viewer.cli unknowns`).
 2. Filter by UNLV Track (`T01`-`T07`) or FERM/FRM Method (`FRM` vs `FERM`).
 3. Read each experiment's highlighted **`[00]` What I Don't Know Yet** panel before proposing any new Experiment 10 arm.
-4. Use the **Inverse-Nogood Plausible-Geometry Synthesizer** tab to toggle any subset of the `12` empirical nogood cuts (`NG01`-`NG12`) and verify which Experiment 10 geometries survive inside the complement polytope and with what Chebyshev margin.
+4. Use the **Inverse-Nogood Predicate Filter** tab to toggle any subset of the `12` empirical nogood cuts (`NG01`-`NG12`) and verify which of the `5` static Experiment 10 candidate catalog fixtures survive and their computed cut slack (`min_cut_slack`, `mean_cut_slack`).
 
 ## 3. Data Provenance & Opt-In Hooks
 

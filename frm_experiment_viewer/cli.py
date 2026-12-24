@@ -23,7 +23,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub.add_parser("list-tracks", help="List all 7 UNLV thesis tracks and FERM/FRM subtypes")
     p_unk = sub.add_parser("unknowns", help="List open [00] unknowns per experiment")
     p_unk.add_argument("--exp", default="ALL")
-    sub.add_parser("synthesize", help="Run inverse-nogood Minkowski-Weyl filter across all 12 cuts")
+    sub.add_parser("synthesize", help="Run inverse-nogood predicate filter and cut-slack ranker across all 12 cuts")
     sub.add_parser("spinouts", help="List spin-out repository graph tied to Atlas3DSS/frm-tools")
     args = parser.parse_args(argv)
 

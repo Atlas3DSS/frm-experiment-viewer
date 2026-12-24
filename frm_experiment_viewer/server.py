@@ -87,11 +87,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
   <section id="tab-synth" class="hidden">
     <div class="card">
-      <h2 style="margin-top:0">Inverse-Nogood Plausible-Geometry Synthesizer (Minkowski-Weyl H-to-V + Chebyshev Margin)</h2>
-      <p class="muted">Toggle any subset of our 12 proven empirical nogood cuts <code>a_r^T x &le; b_r</code> to filter the surviving complement polytope for Experiment 10.</p>
+      <h2 style="margin-top:0">Inverse-Nogood Static Catalog Predicate Filter &amp; Cut-Slack Ranker</h2>
+      <p class="muted">Toggle any subset of the 12 empirical nogood cuts to filter the 5-entry Experiment 10 static candidate catalog fixture and rank survivors by computed cut slack.</p>
       <div class="grid2">
-        <div><h3>Active Nogood Half-Spaces (H-Rep)</h3><div id="cutsList"></div></div>
-        <div><h3>Surviving Plausible Geometries (V-Rep)</h3><div id="geosList"></div></div>
+        <div><h3>Active Nogood Cuts</h3><div id="cutsList"></div></div>
+        <div><h3>Surviving Catalog Fixtures</h3><div id="geosList"></div></div>
       </div>
     </div>
   </section>
@@ -180,7 +180,7 @@ async function runSynth() {
     <div class="card" style="border-color:${g.feasible?'var(--green)':'var(--red)'};margin-bottom:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <strong>${g.id}</strong>
-        <span class="badge ${g.feasible?'b-green':'b-red'}">${g.feasible ? 'SURVIVES (margin '+g.chebyshev_margin+')' : 'KILLED ('+g.violated_cuts.length+' cuts)'}</span>
+        <span class="badge ${g.feasible?'b-green':'b-red'}">${g.feasible ? 'SURVIVES (mean slack '+g.mean_cut_slack+', min '+g.min_cut_slack+')' : 'KILLED ('+g.violated_cuts.length+' cuts)'}</span>
       </div>
       <p class="muted" style="margin:6px 0">${g.summary}</p>
       <div class="muted"><code>chart=${g.chart_mode}</code> <code>N_k=${g.N_k}</code> <code>r=${g.adapter_rank}</code> <code>bpw=${g.est_bpw}</code> <code>kv=${g.kv_denom}</code></div>

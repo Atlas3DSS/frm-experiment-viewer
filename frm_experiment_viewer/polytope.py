@@ -1,7 +1,10 @@
-"""Inverse-nogood plausible-geometry synthesizer (Minkowski-Weyl H-to-V + Chebyshev margin).
+"""Inverse-nogood static-catalog predicate filter and deterministic cut-slack ranker.
 
-Runs empirical nogood half-spaces in reverse to filter the surviving complement polytope
-and rank non-falsified Experiment 10 candidate geometries by margin from the nearest wall.
+Evaluates a 5-entry hand-authored Experiment 10 candidate catalog fixture against
+up to 12 empirical nogood predicate cuts (NG01-NG12). Margins are computed
+deterministically from the active cuts rather than hardcoded static floats.
+This module performs finite predicate filtering over a static fixture table,
+not continuous Minkowski-Weyl H-to-V vertex enumeration.
 """
 
 from __future__ import annotations
@@ -25,75 +28,133 @@ NOGOOD_CUTS: List[Dict[str, Any]] = [
 
 CANDIDATE_GEOMETRIES: List[Dict[str, Any]] = [
     {
-        "id": "GEO-EXP10-A (Chebyshev Center: 4+1 Multi-Chart O(M) Hub)",
+        "id": "GEO-EXP10-A (4+1 Multi-Chart O(M) Hub)",
+        "fixture_kind": "static_catalog_fixture",
         "chart_mode": "local_tangent_k64_or_128", "N_k": 256, "gauge": "procrustes_Ok",
         "routing": "simplex_sum_le_1", "kv_denom": "exp_tau", "min_bulk_bits": 4,
         "draft_flea": "zero_gpu_markov_or_paired", "entropy_gate": True,
         "beam_state": "hybrid_q4tock_early12gdn", "boundary_dtype": "fp32",
         "repair_mode": "disk_vl_plus_r2_flea", "socket_cal": "balanced_multilingual_v2",
         "multi_chart_atlas": True, "adapter_rank": 2,
-        "est_adapter_kb": 94.2, "est_bpw": 4.0, "chebyshev_margin": 0.95,
-        "summary": "Highest Chebyshev margin from all 12 walls: multi-chart k=64/128 O(M) hub (97-100% retention) + r<=2 simplex routing + tau=32 exp-decay KV + FP32 boundary heads + INT4 bulk + entropy-gated zero-GPU Markov (1.24x-1.82x) + Disk VL + EARLY_12 GDN + V2 sockets."
+        "est_adapter_kb": 94.2, "est_bpw": 4.0,
+        "est_derivation": "Static catalog design budget: ~86 KB r=2 INT4 adapter payload + ~8.2 KB k=128 O(k) hub; 4.0 bpw target from INT4 bulk + thin FP32 boundary heads (unbuilt Exp 10 estimate).",
+        "summary": "Catalog fixture combining multi-chart k=64/128 O(M) hub + r<=2 simplex routing + tau=32 exp-decay KV + FP32 boundary heads + INT4 bulk + entropy-gated zero-GPU Markov + Disk VL + EARLY_12 GDN + V2 sockets."
     },
     {
         "id": "GEO-EXP10-B (Compact Edge: 3/4/6-bit Floor FPGA + r=2 Flea)",
+        "fixture_kind": "static_catalog_fixture",
         "chart_mode": "local_tangent_k32", "N_k": 128, "gauge": "procrustes_Ok",
         "routing": "simplex_sum_le_1", "kv_denom": "minW", "min_bulk_bits": 3,
         "draft_flea": "zero_gpu_markov_or_paired", "entropy_gate": True,
         "beam_state": "hybrid_q4tock_early12gdn", "boundary_dtype": "fp32",
         "repair_mode": "disk_vl_plus_r2_flea", "socket_cal": "balanced_multilingual_v2",
         "multi_chart_atlas": True, "adapter_rank": 2,
-        "est_adapter_kb": 92.6, "est_bpw": 3.5, "chebyshev_margin": 0.80,
-        "summary": "Revised post-A8 FPGA candidate keeping bulk floor >= 3-bit (avoiding NG05 2-bit cliff) paired with r=2 INT4 Flea repair and 0.562 KB k=32 O(k) hub."
+        "est_adapter_kb": 92.6, "est_bpw": 3.5,
+        "est_derivation": "Static catalog design budget: ~92 KB r=2 INT4 Flea repair + 0.562 KB k=32 O(k) hub; 3.5 bpw mixed 3/4/6-bit floor avoiding NG05 2-bit cliff (unbuilt Exp 10 estimate).",
+        "summary": "Revised post-A8 FPGA catalog fixture keeping bulk floor >= 3-bit (avoiding NG05 2-bit cliff) paired with r=2 INT4 Flea repair and 0.562 KB k=32 O(k) hub."
     },
     {
         "id": "GEO-EXP10-C (Heterogeneous Cross-Attn: Sliding + DeltaNet + Dense)",
+        "fixture_kind": "static_catalog_fixture",
         "chart_mode": "local_tangent_k128", "N_k": 256, "gauge": "procrustes_Ok",
         "routing": "simplex_sum_le_1", "kv_denom": "exp_tau", "min_bulk_bits": 4,
         "draft_flea": "paired_target_draft_flea", "entropy_gate": True,
         "beam_state": "hybrid_q4tock_early12gdn", "boundary_dtype": "fp32",
         "repair_mode": "disk_vl_plus_r2_flea", "socket_cal": "balanced_multilingual_v2",
         "multi_chart_atlas": True, "adapter_rank": 2,
-        "est_adapter_kb": 124.2, "est_bpw": 4.0, "chebyshev_margin": 0.88,
-        "summary": "Uses the A9-verified k=128 (8.25 KB) hub edge to compose 5:1 sliding-window Gemma-4 + GatedDeltaNet Qwen3.5 + Dense GQA Llama-3/Qwen2.5 symmetrically with paired target+draft Fleas."
+        "est_adapter_kb": 124.2, "est_bpw": 4.0,
+        "est_derivation": "Static catalog design budget: ~116 KB paired target+draft r=2 INT4 Fleas + 8.25 KB A9 k=128 hub edge; 4.0 bpw INT4 bulk target (unbuilt Exp 10 estimate).",
+        "summary": "Catalog fixture using the A9-verified k=128 (8.25 KB) hub edge to compose 5:1 sliding-window Gemma-4 + GatedDeltaNet Qwen3.5 + Dense GQA Llama-3/Qwen2.5 with paired target+draft Fleas."
     },
     {
         "id": "GEO-EXP10-D (Weyl Hexagonal / D4-E8 Lattice Tube Quantizer)",
+        "fixture_kind": "static_catalog_fixture",
         "chart_mode": "local_tangent_k64", "N_k": 256, "gauge": "procrustes_Ok",
         "routing": "simplex_sum_le_1", "kv_denom": "exp_tau", "min_bulk_bits": 3,
         "draft_flea": "zero_gpu_markov_or_paired", "entropy_gate": True,
         "beam_state": "hybrid_q4tock_early12gdn", "boundary_dtype": "fp32",
         "repair_mode": "disk_vl_plus_r2_flea", "socket_cal": "balanced_multilingual_v2",
         "multi_chart_atlas": True, "adapter_rank": 1,
-        "est_adapter_kb": 68.1, "est_bpw": 3.2, "chebyshev_margin": 0.74,
-        "summary": "Exploratory boundary vertex testing D4 24-Cell / E8 / hexagonal (3-cut-pair, 1.155x Weyl tube) cross-sections with r=1 simplex adapters below 3.5 bpw."
+        "est_adapter_kb": 68.1, "est_bpw": 3.2,
+        "est_derivation": "Static catalog design budget: r=1 simplex adapter (~64 KB) + k=64 hub (~4.1 KB); 3.2 bpw exploratory lattice target above 3-bit floor (unbuilt Exp 10 estimate).",
+        "summary": "Exploratory boundary catalog fixture testing D4 24-Cell / E8 / hexagonal cross-sections with r=1 simplex adapters below 3.5 bpw."
     },
     {
         "id": "GEO-DEAD-CONTROL (Violates All 12 Empirical Nogoods)",
+        "fixture_kind": "static_catalog_fixture",
         "chart_mode": "global_linear", "N_k": 64, "gauge": "raw_svd",
         "routing": "raw_sum", "kv_denom": "naive_L_minus_j", "min_bulk_bits": 2,
         "draft_flea": "draft_only", "entropy_gate": False,
         "beam_state": "tock_only", "boundary_dtype": "bf16",
         "repair_mode": "anti_hebbian_C", "socket_cal": "english_only",
         "multi_chart_atlas": False, "adapter_rank": 8,
-        "est_adapter_kb": 1440.0, "est_bpw": 3.0, "chebyshev_margin": 0.0,
-        "summary": "Canary negative control violating all 12 nogoods simultaneously; must always be pruned by H-to-V filtering."
+        "est_adapter_kb": 1440.0, "est_bpw": 3.0,
+        "est_derivation": "Empirical negative control fixture referencing att-cd293667 1.41 MB (~1440 KB) global Ridge collar and 2-bit bulk violation.",
+        "summary": "Canary negative control violating all 12 nogoods simultaneously; must always be pruned by predicate filtering."
     }
 ]
 
 
+def compute_cut_slack(geo: Dict[str, Any], cut_id: str) -> float:
+    """Return deterministic normalized signed slack of a candidate against one nogood cut.
+
+    Positive slack indicates strict interior clearance; 0.0 indicates boundary contact;
+    negative slack indicates cut violation. Numeric constraints (NG02, NG05, NG12)
+    compute normalized distance to their empirical thresholds; discrete predicates
+    contribute +1.0 when satisfied and -1.0 when violated.
+    """
+    if cut_id == "NG02":
+        num_slack = (float(geo["N_k"]) - 128.0) / 128.0
+        if geo["gauge"] != "procrustes_Ok":
+            return min(-1.0, num_slack)
+        return num_slack
+    if cut_id == "NG05":
+        return float(geo["min_bulk_bits"]) - 3.0
+    if cut_id == "NG12":
+        rank_slack = (2.0 - float(geo["adapter_rank"])) / 2.0
+        if not bool(geo["multi_chart_atlas"]):
+            return min(-1.0, rank_slack)
+        return rank_slack
+    for ng in NOGOOD_CUTS:
+        if ng["id"] == cut_id:
+            ok = bool(eval(ng["rule"], {"__builtins__": {}}, geo))
+            return 1.0 if ok else -1.0
+    raise KeyError(f"Unknown nogood cut id: {cut_id}")
+
+
 def eval_polytope(active_cut_ids: List[str]) -> List[Dict[str, Any]]:
-    """Filter candidate geometries against active nogood cuts and sort by Chebyshev margin."""
-    active = set(active_cut_ids)
+    """Filter static candidate catalog against active nogood cuts and rank by computed cut slack."""
+    active = [ng["id"] for ng in NOGOOD_CUTS if ng["id"] in set(active_cut_ids)]
     out: List[Dict[str, Any]] = []
     for geo in CANDIDATE_GEOMETRIES:
         violated: List[str] = []
+        slacks: Dict[str, float] = {}
         for ng in NOGOOD_CUTS:
             if ng["id"] not in active:
                 continue
             ok = bool(eval(ng["rule"], {"__builtins__": {}}, geo))
             if not ok:
                 violated.append(ng["id"])
-        out.append({**geo, "feasible": len(violated) == 0, "violated_cuts": violated})
-    out.sort(key=lambda r: (not r["feasible"], -r["chebyshev_margin"]))
+            slacks[ng["id"]] = round(compute_cut_slack(geo, ng["id"]), 4)
+        min_slack = round(min(slacks.values()), 4) if slacks else 0.0
+        mean_slack = round(sum(slacks.values()) / len(slacks), 4) if slacks else 0.0
+        out.append(
+            {
+                **geo,
+                "certifies_zero_unknowns": False,
+                "feasible": len(violated) == 0,
+                "violated_cuts": violated,
+                "min_cut_slack": min_slack,
+                "mean_cut_slack": mean_slack,
+                "cut_slacks": slacks,
+            }
+        )
+    out.sort(
+        key=lambda r: (
+            not r["feasible"],
+            -r["min_cut_slack"],
+            -r["mean_cut_slack"],
+            r["est_adapter_kb"],
+        )
+    )
     return out

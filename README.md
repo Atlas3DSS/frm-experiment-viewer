@@ -11,12 +11,21 @@
 A zero-dependency Python 3.10+ localhost viewer (`127.0.0.1`) and CLI organizing **Experiments 1 through 10** by **Subject**, **FERM/FRM Subtype**, and **UNLV Thesis Track (`01`-`07`)**:
 
 - **Uniform 3-tier cards:** Plain-English What/Why/How/Breaks + highlighted **`[00]` What I Don't Know Yet** box -> Belnap `[10]/[01]/[00]/[11]` ledger -> cryptographic receipt basement (`att-*`).
-- **Inverse-Nogood Polytope Synthesizer:** Runs `12` empirical nogood half-spaces in reverse (Minkowski-Weyl H-to-V filtering + Chebyshev margin ranking) to generate surviving candidate geometries for Experiment 10.
+- **Inverse-Nogood Predicate Filter & Cut-Slack Ranker:** Filters a `5`-entry hand-authored static candidate catalog fixture (`frm_experiment_viewer/polytope.py`) against up to `12` empirical nogood predicate cuts (`NG01`-`NG12`) and ranks surviving fixtures by deterministic normalized cut slack (`min_cut_slack`, `mean_cut_slack`) computed directly from the active cut subset. This is a finite static-catalog predicate filter, not a continuous Minkowski-Weyl H-to-V vertex enumerator.
 - **Spin-Out Graph:** Links all atomic FRM/FERM spin-outs back to [Atlas3DSS/frm-tools](https://github.com/Atlas3DSS/frm-tools).
 
 ## Target System & Reproduce
 
 POSIX, Linux, macOS, or Windows with Python `3.10+`, CPU-only, stdlib-only, zero GPU, strictly local (`127.0.0.1`).
+
+- **Measured local footprint** (`AMD Ryzen 9 5900XT 16-Core`, `62 GiB` RAM, Ubuntu Linux `6.8.0-149-generic x86_64`): `cli synthesize` completes in `0.05 s` wall time at `20,736 KB` (`20.3 MiB`) peak RSS; the `4`-test `unittest` suite completes in `0.09 s` wall time at `24,576 KB` (`24.0 MiB`) peak RSS.
+- **Catalog budget derivation (`est_adapter_kb`, `est_bpw`):** Values in `frm_experiment_viewer/polytope.py` are unbuilt Experiment 10 static catalog design budgets assembled from prior public receipts (e.g., `k=32` `0.562 KB` / `k=128` `8.25 KB` `O(k)` hubs, `r=1`/`r=2` INT4 adapter payloads, `>=3`-bit bulk quantization floors avoiding `NG05`, and `1440.0 KB` referencing the `1.41 MB` global Ridge negative control in `att-cd293667`). Each candidate record includes `fixture_kind="static_catalog_fixture"` and `est_derivation`.
+
+## PVF Falsification / Kill Predicate (Candidate Synthesis)
+
+The `12`-cut candidate filter is falsified as a design screen for Experiment 10 if either:
+1. A surviving catalog candidate fails live Experiment 10 execution by violating an empirical nogood threshold it was predicted to clear (e.g., multi-adapter stacking blowup `> +0.5 nats`, OOD retention `< 90%`, or bulk quantization regression worse than uniform `3`-bit under identical compute budget), or
+2. A pruned candidate (violating one or more active cuts `NG01`-`NG12`) strictly outperforms every surviving candidate on the same held-out Experiment 10 evaluation suite under matched hardware and parameter/byte budget.
 
 ```bash
 sha256sum --strict -c SHA256SUMS.txt
