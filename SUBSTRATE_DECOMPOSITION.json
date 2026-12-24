@@ -1,0 +1,247 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "frm-experiment-viewer",
+  "certifies_zero_unknowns": false,
+  "toggle_off_delta": 0.0,
+  "status": "PUSHED_DOWN",
+  "baseline_commit_t1": "47820bc",
+  "substrate_tier_counts": {
+    "T0_VL_EXACT": 6,
+    "T1_NGRAM_LUT": 1,
+    "T2_LOW_LEVEL_KERNEL": 8,
+    "T3_MINIMAL_NEURAL_RESIDUAL": 0
+  },
+  "modules": [
+    {
+      "path": "frm_experiment_viewer/__init__.py",
+      "current_tier": "T0_VL_EXACT",
+      "target_tier": "T0_VL_EXACT",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbols": [
+        {
+          "name": "__all__",
+          "kind": "module_export_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "Static symbol export table; zero runtime logic",
+          "notes": "Re-exports static registry constants and eval_polytope."
+        }
+      ],
+      "kill_predicate": "Any import failure or __all__ symbol drift fails unittest."
+    },
+    {
+      "path": "frm_experiment_viewer/registry.py",
+      "current_tier": "T0_VL_EXACT",
+      "target_tier": "T0_VL_EXACT",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbols": [
+        {
+          "name": "FRM_MAIN_REPO",
+          "kind": "constant",
+          "tier": "T0_VL_EXACT",
+          "substrate": "Immutable ledger string constant",
+          "notes": "Canonical repo URL."
+        },
+        {
+          "name": "UNLV_THESIS_REPO",
+          "kind": "constant",
+          "tier": "T0_VL_EXACT",
+          "substrate": "Immutable ledger string constant",
+          "notes": "Canonical thesis repo URL."
+        },
+        {
+          "name": "THESIS_TRACKS",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "7-row static lookup table; O(1) memory, 0 FLOPs",
+          "notes": "No neural or external dependencies."
+        },
+        {
+          "name": "SPINOUT_REPOS",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "19-row static repository ledger table",
+          "notes": "Pure data table."
+        },
+        {
+          "name": "EXPERIMENTS",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "11-row Belnap 4-state static ledger table",
+          "notes": "0-bit blind-lock compliant static catalog."
+        }
+      ],
+      "kill_predicate": "Any schema/track mismatch or blind leak fails test_experiments_and_tracks_coverage and test_strict_hygiene_zero_blind_leaks_and_pep257."
+    },
+    {
+      "path": "frm_experiment_viewer/polytope.py",
+      "current_tier": "T1_NGRAM_LUT",
+      "target_tier": "T1_NGRAM_LUT",
+      "action": "PUSHED_DOWN",
+      "symbols": [
+        {
+          "name": "NOGOOD_CUTS",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "12-row static nogood rule ledger",
+          "notes": "Rule strings preserved for UI/API schema compatibility."
+        },
+        {
+          "name": "CANDIDATE_GEOMETRIES",
+          "kind": "static_table",
+          "tier": "T0_VL_EXACT",
+          "substrate": "5-row static fixture catalog",
+          "notes": "4 feasible candidates + 1 negative control."
+        },
+        {
+          "name": "_CUT_PREDICATES",
+          "kind": "static_dispatch_table",
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "O(1) hash-dispatched static predicate LUT (replaced dynamic Python eval())",
+          "notes": "Eliminates 105 dynamic eval() calls per eval_polytope(all_cuts) and removes both C5_EVAL_EXEC warnings."
+        },
+        {
+          "name": "compute_cut_slack",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib arithmetic + O(1) _CUT_PREDICATES lookup",
+          "notes": "Replaced O(N) linear scan + eval() with O(1) dict dispatch."
+        },
+        {
+          "name": "eval_polytope",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib set filter + O(1) predicate dispatch + deterministic sort",
+          "notes": "Bit-exact JSON SHA-256 parity with 18.74x measured latency speedup (668.40 us -> 35.66 us/call)."
+        }
+      ],
+      "kill_predicate": "Any SHA-256 divergence on eval_polytope(all_cuts/subset/empty) or KeyError regression on unknown cut_id kills the pushdown."
+    },
+    {
+      "path": "frm_experiment_viewer/cli.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib argparse + json CLI",
+          "notes": "Zero external dependencies."
+        }
+      ],
+      "kill_predicate": "Any non-zero exit code on list-tracks/unknowns/synthesize/spinouts fails test_bootstrap_and_cli."
+    },
+    {
+      "path": "frm_experiment_viewer/server.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbols": [
+        {
+          "name": "build_bootstrap_payload",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib dict assembler",
+          "notes": "Zero external dependencies."
+        },
+        {
+          "name": "ViewerHandler._send",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib http.server response writer",
+          "notes": "Minimal HTTP header/body write."
+        },
+        {
+          "name": "ViewerHandler.do_GET",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib URL router (/ /api/bootstrap /api/synthesize)",
+          "notes": "Strictly 127.0.0.1 localhost."
+        },
+        {
+          "name": "ViewerHandler.log_message",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib no-op stderr suppressor",
+          "notes": "Minimal."
+        },
+        {
+          "name": "ReusableTCPServer",
+          "kind": "class",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib socketserver.TCPServer subclass",
+          "notes": "allow_reuse_address = True."
+        },
+        {
+          "name": "serve_localhost",
+          "kind": "function",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib 127.0.0.1 HTTP server loop",
+          "notes": "Zero framework overhead (no Flask/FastAPI)."
+        }
+      ],
+      "kill_predicate": "Any non-127.0.0.1 bind or bootstrap payload schema break fails test_bootstrap_and_cli."
+    },
+    {
+      "path": "tests/test_frm_experiment_viewer.py",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbols": [
+        {
+          "name": "TestFrmExperimentViewer.test_experiments_and_tracks_coverage",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib unittest verifier",
+          "notes": "Verifies 11 experiments and 7 tracks."
+        },
+        {
+          "name": "TestFrmExperimentViewer.test_inverse_nogood_polytope_prunes_dead_control",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib unittest verifier",
+          "notes": "Verifies 12 nogood cuts and cut-slack ordering."
+        },
+        {
+          "name": "TestFrmExperimentViewer.test_bootstrap_and_cli",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib unittest verifier",
+          "notes": "Verifies CLI subcommands and bootstrap payload."
+        },
+        {
+          "name": "TestFrmExperimentViewer.test_strict_hygiene_zero_blind_leaks_and_pep257",
+          "kind": "method",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib AST/regex hygiene verifier",
+          "notes": "Enforces zero local path leaks, zero blind leaks, and PEP 257."
+        }
+      ],
+      "kill_predicate": "Any test failure blocks commit."
+    }
+  ],
+  "executed_pushdowns": [
+    {
+      "id": "PD-FRM-01",
+      "path": "frm_experiment_viewer/polytope.py",
+      "from_substrate": "Dynamic Python eval() string parsing per cut inside O(N) loop (2x C5_EVAL_EXEC WARN)",
+      "to_substrate": "T1 static O(1) _CUT_PREDICATES dispatch table + pure stdlib arithmetic",
+      "measured_savings": {
+        "t1_eval_polytope_us_per_call": 668.4,
+        "t2_eval_polytope_us_per_call": 35.66,
+        "speedup_factor": 18.74,
+        "latency_reduction_pct": 94.66,
+        "c5_eval_exec_warnings_t1": 2,
+        "c5_eval_exec_warnings_t2": 0
+      },
+      "parity_proof": {
+        "all_12_cuts_json_sha256": "35c38b6c73392c9e8ab17d9d804f5d68b40fcd5b636e0f5527ff195a97e64a91",
+        "subset_3_cuts_json_sha256": "37c12c3daece6fc2bc3f529e77c0b680f32b17ee114cc2d15f24b6c430fa4b7f",
+        "empty_cuts_json_sha256": "cd7e95abafdb3c47454f663fb136dfc4b29512fd05bdd7f2d120e1e67a52adfe",
+        "bit_exact_match": true
+      },
+      "kill_predicate": "Revert if any cut subset output SHA-256 differs or any unittest fails."
+    }
+  ]
+}

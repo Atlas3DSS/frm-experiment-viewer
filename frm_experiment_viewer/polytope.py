@@ -9,7 +9,7 @@ not continuous Minkowski-Weyl H-to-V vertex enumeration.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List
 
 NOGOOD_CUTS: List[Dict[str, Any]] = [
     {"id": "NG01", "name": "Global linear collar non-isometry", "source": "att-cd293667 (0/4)", "rule": "chart_mode != 'global_linear'", "desc": "Kills global Wikipedia Ridge collars (cos capped 0.22-0.38, 1.41 MB 83.3%)."},
@@ -95,6 +95,22 @@ CANDIDATE_GEOMETRIES: List[Dict[str, Any]] = [
 ]
 
 
+_CUT_PREDICATES: Dict[str, Callable[[Dict[str, Any]], bool]] = {
+    "NG01": lambda g: g["chart_mode"] != "global_linear",
+    "NG02": lambda g: g["N_k"] >= 128 and g["gauge"] == "procrustes_Ok",
+    "NG03": lambda g: g["routing"] == "simplex_sum_le_1",
+    "NG04": lambda g: g["kv_denom"] in ("minW", "exp_tau"),
+    "NG05": lambda g: g["min_bulk_bits"] >= 3,
+    "NG06": lambda g: g["draft_flea"] != "draft_only",
+    "NG07": lambda g: g["entropy_gate"] == True,
+    "NG08": lambda g: g["beam_state"] == "hybrid_q4tock_early12gdn",
+    "NG09": lambda g: g["boundary_dtype"] == "fp32",
+    "NG10": lambda g: g["repair_mode"] != "anti_hebbian_C",
+    "NG11": lambda g: g["socket_cal"] == "balanced_multilingual_v2",
+    "NG12": lambda g: g["multi_chart_atlas"] == True and g["adapter_rank"] <= 2,
+}
+
+
 def compute_cut_slack(geo: Dict[str, Any], cut_id: str) -> float:
     """Return deterministic normalized signed slack of a candidate against one nogood cut.
 
@@ -115,27 +131,25 @@ def compute_cut_slack(geo: Dict[str, Any], cut_id: str) -> float:
         if not bool(geo["multi_chart_atlas"]):
             return min(-1.0, rank_slack)
         return rank_slack
-    for ng in NOGOOD_CUTS:
-        if ng["id"] == cut_id:
-            ok = bool(eval(ng["rule"], {"__builtins__": {}}, geo))
-            return 1.0 if ok else -1.0
-    raise KeyError(f"Unknown nogood cut id: {cut_id}")
+    pred = _CUT_PREDICATES.get(cut_id)
+    if pred is None:
+        raise KeyError(f"Unknown nogood cut id: {cut_id}")
+    return 1.0 if pred(geo) else -1.0
 
 
 def eval_polytope(active_cut_ids: List[str]) -> List[Dict[str, Any]]:
     """Filter static candidate catalog against active nogood cuts and rank by computed cut slack."""
-    active = [ng["id"] for ng in NOGOOD_CUTS if ng["id"] in set(active_cut_ids)]
+    active_set = set(active_cut_ids)
+    active = [ng["id"] for ng in NOGOOD_CUTS if ng["id"] in active_set]
     out: List[Dict[str, Any]] = []
     for geo in CANDIDATE_GEOMETRIES:
         violated: List[str] = []
         slacks: Dict[str, float] = {}
-        for ng in NOGOOD_CUTS:
-            if ng["id"] not in active:
-                continue
-            ok = bool(eval(ng["rule"], {"__builtins__": {}}, geo))
+        for cid in active:
+            ok = _CUT_PREDICATES[cid](geo)
             if not ok:
-                violated.append(ng["id"])
-            slacks[ng["id"]] = round(compute_cut_slack(geo, ng["id"]), 4)
+                violated.append(cid)
+            slacks[cid] = round(compute_cut_slack(geo, cid), 4)
         min_slack = round(min(slacks.values()), 4) if slacks else 0.0
         mean_slack = round(sum(slacks.values()) / len(slacks), 4) if slacks else 0.0
         out.append(
